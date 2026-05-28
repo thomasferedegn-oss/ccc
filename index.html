@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="am" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ሒሳብ 5ኛ ክፍል - ምዕራፍ 8 ማጠቃለያ ፈተና</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for premium look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    body {
+      font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+
+  <!-- Header -->
+  <header class="bg-indigo-900 text-white shadow-md sticky top-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <div class="bg-amber-400 text-indigo-950 p-2 rounded-lg font-bold text-lg shadow-inner">
+          <i class="fa-solid fa-square-root-variable"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-sm md:text-lg tracking-wide">ሒሳብ 5ኛ ክፍል</h1>
+          <p class="text-[10px] md:text-xs text-indigo-200">ምዕራፍ 8፡ መስመሮች፣ አንግሎች እና ልኬት (60 ጥያቄዎች)</p>
+        </div>
+      </div>
+      <div id="user-badge" class="hidden md:flex items-center space-x-2 bg-indigo-800/80 px-3 py-1.5 rounded-full border border-indigo-700">
+        <i class="fa-solid fa-user-graduate text-amber-400 text-xs"></i>
+        <span id="badge-name" class="text-xs font-semibold text-white">ተማሪ</span>
+        <span class="text-indigo-400">|</span>
+        <span id="badge-id" class="text-xs text-indigo-300">ID: -</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-grow max-w-6xl w-full mx-auto p-4 flex flex-col justify-start">
+
+    <!-- 1. START / LOGIN SCREEN -->
+    <section id="login-section" class="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 md:p-10 max-w-xl mx-auto my-auto w-full transform transition duration-500 hover:shadow-2xl">
+      <div class="text-center mb-8">
+        <div class="inline-block bg-indigo-50 p-4 rounded-full text-indigo-600 mb-4 animate-bounce">
+          <i class="fa-solid fa-graduation-cap text-5xl"></i>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-bold text-indigo-950">ምዕራፍ 8 ማጠቃለያ ፈተና</h2>
+        <p class="text-slate-500 mt-2 text-sm md:text-base">እባክዎን ስምዎን እና መታወቂያዎን (ID) በማስገባት ይጀምሩ።</p>
+      </div>
+
+      <form id="login-form" onsubmit="startQuiz(event)" class="space-y-5">
+        <div>
+          <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-1.5 flex items-center">
+            <i class="fa-solid fa-user text-indigo-500 mr-2"></i> ሙሉ ስም (Full Name) <span class="text-red-500 ml-1">*</span>
+          </label>
+          <input 
+            type="text" 
+            id="student-name" 
+            required
+            placeholder="የእርስዎን ሙሉ ስም ያስገቡ..." 
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+          >
+        </div>
+
+        <div>
+          <label for="student-id" class="block text-sm font-semibold text-slate-700 mb-1.5 flex items-center">
+            <i class="fa-solid fa-id-card text-indigo-500 mr-2"></i> መታወቂያ ቁጥር (ID Number) <span class="text-red-500 ml-1">*</span>
+          </label>
+          <input 
+            type="text" 
+            id="student-id" 
+            required
+            placeholder="የእርስዎን መታወቂያ ቁጥር ያስገቡ..." 
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+          >
+        </div>
+
+        <div class="bg-indigo-50/70 p-4 rounded-xl text-xs md:text-sm text-indigo-900 border border-indigo-100/50 space-y-2">
+          <h4 class="font-bold flex items-center"><i class="fa-solid fa-circle-info mr-2"></i> የፈተና መመሪያዎች:</h4>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>ፈተናው በጠቅላላ 60 ምርጫ ጥያቄዎችን ይዟል።</li>
+            <li>የመረጡትን መልስ ሲጫኑ ወዲያውኑ ትክክል ወይም ስህተት መሆኑን ከማብራሪያ ጋር ያሳያል።</li>
+            <li>በፈተናው መጨረሻ ውጤትዎን በቀጥታ በኢሜል መላክ ይችላሉ።</li>
+          </ul>
+        </div>
+
+        <button 
+          type="submit" 
+          class="w-full py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-lg hover:shadow-indigo-200 transition duration-300 flex items-center justify-center space-x-2 text-lg cursor-pointer"
+        >
+          <span>ፈተናውን ጀምር (Start Quiz)</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+    </section>
+
+    <!-- 2. QUIZ INTERFACE (HIDDEN BY DEFAULT) -->
+    <section id="quiz-section" class="hidden grid grid-cols-1 lg:grid-cols-4 gap-6">
+      
+      <!-- Side panel: Progress Tracker & Direct Jump Navigation -->
+      <div class="lg:col-span-1 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 flex flex-col justify-between h-fit lg:sticky lg:top-20 max-h-[calc(100vh-120px)] overflow-y-auto custom-scrollbar">
+        <div>
+          <h3 class="font-bold text-slate-800 text-base mb-3 flex items-center border-b pb-2.5">
+            <i class="fa-solid fa-list-check text-indigo-600 mr-2"></i> ጥያቄዎች ማውጫ
+          </h3>
+          
+          <!-- Live Progress Indicator -->
+          <div class="mb-4 bg-slate-50 p-3 rounded-xl border border-slate-100">
+            <div class="flex justify-between text-xs font-semibold text-slate-600 mb-1">
+              <span>የተመለሱ</span>
+              <span id="answered-count">0 / 60</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2">
+              <div id="progress-bar-fill" class="bg-emerald-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Quick Navigation Circles -->
+          <div class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-4 gap-2" id="question-nav-grid">
+            <!-- Populated via Javascript -->
+          </div>
+        </div>
+
+        <!-- Mini Stats & Submit Triggers -->
+        <div class="mt-6 pt-4 border-t border-slate-100 space-y-3">
+          <div class="flex justify-between text-xs text-slate-500">
+            <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block mr-1.5"></span> ትክክል</span>
+            <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-red-500 inline-block mr-1.5"></span> ስህተት</span>
+            <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-slate-300 inline-block mr-1.5"></span> ያልተመለሰ</span>
+          </div>
+          
+          <button 
+            onclick="triggerSubmitConfirmation()" 
+            class="w-full py-2.5 bg-indigo-600 text-white rounded-xl text-xs font-bold hover:bg-indigo-700 transition flex items-center justify-center space-x-1.5 cursor-pointer shadow-sm shadow-indigo-100"
+          >
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <span>መልስ አስገባ (Submit Quiz)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Center panel: Active Question Card -->
+      <div class="lg:col-span-3 space-y-5">
+        <!-- Question Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 md:p-8 relative overflow-hidden">
+          <!-- Top indicators -->
+          <div class="flex justify-between items-center mb-5">
+            <span class="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-xs font-bold tracking-wide">
+              ጥያቄ <span id="current-q-num">1</span> ከ 60
+            </span>
+            <span id="question-status-badge" class="px-3 py-1 rounded-full text-xs font-bold hidden">
+              <!-- Will hold correct/wrong banner -->
+            </span>
+          </div>
+
+          <!-- Question Text -->
+          <div class="mb-6">
+            <h2 id="question-text" class="text-lg md:text-xl font-bold text-slate-900 leading-relaxed">
+              <!-- Question loads here -->
+            </h2>
+          </div>
+
+          <!-- Multiple Choices Options Grid -->
+          <div id="options-container" class="space-y-3">
+            <!-- Populated by JavaScript -->
+          </div>
+
+          <!-- Feedback & Detailed Explanation Section -->
+          <div id="explanation-container" class="hidden mt-6 p-5 rounded-xl border transition-all duration-300">
+            <div class="flex items-start space-x-3">
+              <span id="feedback-icon-container" class="p-2 rounded-full text-white text-sm flex-shrink-0">
+                <!-- Icon via JS -->
+              </span>
+              <div class="space-y-4 w-full">
+                <h4 id="feedback-headline" class="font-bold text-base"></h4>
+                
+                <!-- Dual language translations -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                  <!-- Amharic -->
+                  <div class="bg-slate-50/50 p-3.5 rounded-lg border border-slate-100">
+                    <span class="text-[10px] font-bold tracking-wide uppercase text-indigo-600 block mb-1">Amharic Explanation</span>
+                    <p id="explanation-am" class="text-xs md:text-sm text-slate-700 leading-relaxed"></p>
+                  </div>
+                  <!-- English -->
+                  <div class="bg-slate-50/50 p-3.5 rounded-lg border border-slate-100">
+                    <span class="text-[10px] font-bold tracking-wide uppercase text-indigo-600 block mb-1">English Explanation</span>
+                    <p id="explanation-en" class="text-xs md:text-sm text-slate-700 leading-relaxed italic"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons Bottom Bar -->
+        <div class="flex justify-between items-center bg-white p-4 rounded-xl shadow-sm border border-slate-200/80">
+          <button 
+            onclick="navigateQuestion(-1)" 
+            id="prev-btn" 
+            class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-sm font-semibold transition flex items-center space-x-2 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+          >
+            <i class="fa-solid fa-chevron-left text-xs"></i>
+            <span>ወደኋላ (Back)</span>
+          </button>
+
+          <button 
+            onclick="skipQuestion()" 
+            id="skip-btn" 
+            class="px-4 py-2.5 border border-dashed border-slate-300 hover:border-slate-400 hover:bg-slate-50 text-slate-600 rounded-lg text-sm font-medium transition flex items-center space-x-1.5 cursor-pointer"
+          >
+            <span>ለማለፍ (Skip)</span>
+            <i class="fa-solid fa-angles-right text-xs"></i>
+          </button>
+
+          <button 
+            onclick="navigateQuestion(1)" 
+            id="next-btn" 
+            class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-semibold transition flex items-center space-x-2 cursor-pointer"
+          >
+            <span>ቀጣይ (Next)</span>
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SCORE REPORT / DASHBOARD SCREEN (HIDDEN BY DEFAULT) -->
+    <section id="results-section" class="hidden max-w-4xl mx-auto w-full space-y-6">
+      <!-- High-level Summary Card -->
+      <div class="bg-white rounded-2xl shadow-xl border border-slate-100 overflow-hidden">
+        <div class="bg-gradient-to-r from-indigo-900 to-indigo-800 text-white p-8 text-center relative">
+          <!-- Decorative SVGs -->
+          <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"></path>
+            </svg>
+          </div>
+
+          <div class="relative z-10 space-y-3">
+            <span class="bg-amber-400/20 text-amber-300 border border-amber-400/30 px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase">
+              የፈተና ውጤት መግለጫ (Final Report Card)
+            </span>
+            <h2 class="text-3xl md:text-4xl font-black mt-2">የፈተና ማጠቃለያ</h2>
+            
+            <div class="flex justify-center items-center space-x-8 mt-6">
+              <div class="text-center">
+                <span class="block text-[11px] text-indigo-200">የተማሪው ስም</span>
+                <span id="result-student-name" class="font-bold text-lg text-amber-300"></span>
+              </div>
+              <div class="h-8 w-[1px] bg-indigo-700"></div>
+              <div class="text-center">
+                <span class="block text-[11px] text-indigo-200">የመታወቂያ ቁጥር</span>
+                <span id="result-student-id" class="font-bold text-lg text-amber-300"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Score Diagnostics -->
+        <div class="p-6 md:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Circle Progress Indicator -->
+          <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex flex-col items-center justify-center text-center">
+            <span class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-3">የማለፊያ ምዘና</span>
+            <div class="relative w-36 h-36 flex items-center justify-center">
+              <svg class="w-full h-full transform -rotate-90">
+                <circle cx="72" cy="72" r="62" stroke="#e2e8f0" stroke-width="10" fill="transparent" />
+                <circle id="score-circle-bar" cx="72" cy="72" r="62" stroke="#10b981" stroke-width="10" fill="transparent" 
+                        stroke-dasharray="389.5" stroke-dashoffset="389.5" class="transition-all duration-1000" />
+              </svg>
+              <div class="absolute flex flex-col items-center">
+                <span id="result-score-percent" class="text-3xl font-extrabold text-slate-800">0%</span>
+                <span id="result-score-ratio" class="text-xs font-semibold text-slate-500">0 ከ 60</span>
+              </div>
+            </div>
+            <span id="result-verdict" class="mt-4 font-bold text-sm px-4 py-1.5 rounded-full">--</span>
+          </div>
+
+          <!-- Quick statistics -->
+          <div class="bg-slate-50 p-6 rounded-2xl border border-slate-100 space-y-4 col-span-1 md:col-span-2 flex flex-col justify-between">
+            <div>
+              <h4 class="font-bold text-slate-800 text-sm mb-3.5 pb-2 border-b border-slate-200 flex items-center">
+                <i class="fa-solid fa-chart-pie text-indigo-600 mr-2"></i> ዝርዝር መረጃዎች
+              </h4>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200/60 flex items-center space-x-3">
+                  <div class="bg-emerald-50 text-emerald-600 p-2 rounded-lg"><i class="fa-solid fa-circle-check"></i></div>
+                  <div>
+                    <span class="text-[10px] text-slate-400 block font-semibold">ትክክለኛ መልሶች</span>
+                    <span id="stat-correct" class="font-bold text-base text-slate-800">0</span>
+                  </div>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200/60 flex items-center space-x-3">
+                  <div class="bg-red-50 text-red-600 p-2 rounded-lg"><i class="fa-solid fa-circle-xmark"></i></div>
+                  <div>
+                    <span class="text-[10px] text-slate-400 block font-semibold">የተሳሳቱ መልሶች</span>
+                    <span id="stat-wrong" class="font-bold text-base text-slate-800">0</span>
+                  </div>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200/60 flex items-center space-x-3">
+                  <div class="bg-amber-50 text-amber-600 p-2 rounded-lg"><i class="fa-solid fa-forward"></i></div>
+                  <div>
+                    <span class="text-[10px] text-slate-400 block font-semibold">ያልተመለሱ (Skipped)</span>
+                    <span id="stat-skipped" class="font-bold text-base text-slate-800">0</span>
+                  </div>
+                </div>
+                <div class="bg-white p-3.5 rounded-xl border border-slate-200/60 flex items-center space-x-3">
+                  <div class="bg-indigo-50 text-indigo-600 p-2 rounded-lg"><i class="fa-solid fa-hourglass-half"></i></div>
+                  <div>
+                    <span class="text-[10px] text-slate-400 block font-semibold">ውጤት</span>
+                    <span id="stat-total-score" class="font-bold text-base text-indigo-700">0%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Email / Send System Actions -->
+            <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row gap-3">
+              <button 
+                onclick="sendScoreEmail()" 
+                class="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm transition shadow-lg shadow-emerald-100 flex items-center justify-center space-x-2 cursor-pointer"
+              >
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>ውጤቱን ወደ አስተማሪው ላክ (Email Score)</span>
+              </button>
+              
+              <button 
+                onclick="downloadReportCard()" 
+                class="py-3 px-5 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl text-sm transition flex items-center justify-center space-x-2 cursor-pointer"
+              >
+                <i class="fa-solid fa-file-arrow-down"></i>
+                <span>አውርድ (Download)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detail Questions Breakdown List -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6">
+        <h3 class="font-bold text-slate-800 text-lg mb-4 flex items-center">
+          <i class="fa-solid fa-circle-question text-indigo-600 mr-2"></i> የጥያቄዎች ዝርዝር ግምገማ (Questions Review)
+        </h3>
+        <div id="results-breakdown-list" class="space-y-4 max-h-[500px] overflow-y-auto pr-2 custom-scrollbar">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Confirmations / Dialogues -->
+  <div id="confirm-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-100 animate-in fade-in zoom-in duration-200">
+      <div class="text-center mb-5">
+        <div class="inline-block bg-amber-50 text-amber-500 p-3.5 rounded-full mb-3">
+          <i class="fa-solid fa-triangle-exclamation text-3xl"></i>
+        </div>
+        <h3 class="text-xl font-bold text-slate-800">ፈተናውን ማጠናቀቅ ይፈልጋሉ?</h3>
+        <p class="text-slate-500 text-sm mt-1.5">እርግጠኛ ነዎት? ጥያቄዎችን መልሰው ካጠናቀቁ በኋላ ማስተካከል አይቻልም።</p>
+      </div>
+      
+      <div id="modal-unanswered-warning" class="hidden mb-4 p-3 bg-amber-50 rounded-xl border border-amber-200 text-left text-xs text-amber-800">
+        <p class="font-bold flex items-center"><i class="fa-solid fa-circle-exclamation mr-1.5"></i> ማስጠንቀቂያ!</p>
+        <p class="mt-0.5"><span id="modal-unanswered-count">0</span> ያልተመለሱ (ያለፉ) ጥያቄዎች አሉ።</p>
+      </div>
+
+      <div class="flex space-x-3">
+        <button 
+          onclick="closeModal()" 
+          class="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-sm transition cursor-pointer"
+        >
+          ተመለስ (Cancel)
+        </button>
+        <button 
+          onclick="submitQuizFinal()" 
+          class="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl text-sm transition shadow-lg shadow-indigo-100 cursor-pointer"
+        >
+          አስገባ (Submit)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 text-center py-5 border-t border-slate-800 mt-12 text-xs">
+    <div class="max-w-6xl mx-auto px-4 space-y-2">
+      <p>© 2026 ሒሳብ 5ኛ ክፍል - ምዕራፍ 8 ማጠቃለያ ፈተና። መብቱ በሕግ የተጠበቀ ነው።</p>
+      <p>መምህር ማስተማሪያና መገምገሚያ የትምህርት ቴክኖሎጂ ንድፍ።</p>
+    </div>
+  </footer>
+
+  <!-- Script block containing full database of 60 questions & full client routing logic -->
+  <script>
+    // 60 Fully detailed questions database matching the document
+    const questions = [
+      {
+        id: 1,
+        question: "በሁሉም አቅጣጫ ያለ ገደብ እየቀጠለ የሚሄድ ዝርግ ገጽታ ያለው የጂኦሜትሪ ምስል ምን ይባላል?",
+        options: {
+          A: "ሀ) መስመር (Line)",
+          B: "ለ) ጠለል (Plane)",
+          C: "ሐ) ነጥብ (Point)",
+          D: "መ) ጨረር (Ray)"
+        },
+        correctAnswer: "B",
+        explainAm: "ጠለል በሁሉም አቅጣጫ ያለ ገደብ እየቀጠለ የሚሄድ ዝርግ ገጽታ ያለው የጂኦሜትሪ ምስል ነው። ለምሳሌ የጥቁር ሰሌዳ ገጽ፣ የተስተካከለ ወለል ወዘተ. እንደ ጠለል ሊወሰዱ ይችላሉ።",
+        explainEn: "A plane (ጠለል) is a flat, two-dimensional geometric surface that extends infinitely in all directions without any boundaries."
+      },
+      {
+        id: 2,
+        question: "በተቃራኒ አቅጣጫ ያለ ገደብ እየቀጠለ ወይም እየረዘመ የሚሄድ የነጥቦች ጥቅጥቅ ምን ይባላል?",
+        options: {
+          A: "ሀ) ቀጥታ መስመር (Straight Line)",
+          B: "ለ) ውስን ቀጥታ መስመር (Line Segment)",
+          C: "ሐ) ጨረር (Ray)",
+          D: "መ) አንግል (Angle)"
+        },
+        correctAnswer: "A",
+        explainAm: "ቀጥታ መስመር በሁለቱም በተቃራኒ አቅጣጫዎች ያለ ገደብ (መጨረሻ የሌለው) እየቀጠለ የሚሄድ የነጥቦች ስብስብ ነው።",
+        explainEn: "A straight line (ቀጥታ መስመር) is a straight set of continuous points extending infinitely in both opposite directions."
+      },
+      {
+        id: 3,
+        question: "ሁለት ጫፎች ያሉት እና በሁለቱ ጫፎች መካከል የሚገኙ ነጥቦችን በሙሉ አጠቃሎ የሚይዝ የቀጥታ መስመር ክፍል የትኛው ነው?",
+        options: {
+          A: "ሀ) ጨረር (Ray)",
+          B: "ለ) ቀጥታ መስመር (Straight Line)",
+          C: "ሐ) ውስን ቀጥታ መስመር (Line Segment)",
+          D: "መ) ጠለል (Plane)"
+        },
+        correctAnswer: "C",
+        explainAm: "ሁለት ጫፎች ያሉት እና መለካት የሚችል የቀጥታ መስመር ክፍል ውስን ቀጥታ መስመር ይባላል።",
+        explainEn: "A line segment (ውስን ቀጥታ መስመር) is a part of a line bounded by two distinct end points and has a measurable length."
+      },
+      {
+        id: 4,
+        question: "አንድ መነሻ ነጥብ ኖሮት መጨረሻ የሌለው ቀጥታ መስመር ምን ተብሎ ይጠራል?",
+        options: {
+          A: "ሀ) ውስን ቀጥታ መስመር (Line Segment)",
+          B: "ለ) ጨረር (Ray)",
+          C: "ሐ) ጠለል (Plane)",
+          D: "መ) ካሬ (Square)"
+        },
+        correctAnswer: "B",
+        explainAm: "አንድ መነሻ ነጥብ (endpoint) ኖሮት በአንደኛው አቅጣጫ ያለ ገደብ የሚቀጥል መስመር ጨረር ይባላል።",
+        explainEn: "A ray (ጨረር) is a part of a line that has one fixed starting point and extends infinitely in one direction."
+      },
+      {
+        id: 5,
+        question: "መለካት በማይችሉ የጂኦሜትሪ መሣሪያዎች ተጠቅሞ ትክክለኛ የጂኦሜትሪ ምስሎችን የመሥራት ሂደት ምን ይባላል?",
+        options: {
+          A: "ሀ) መግመስ (Bisecting)",
+          B: "ለ) ልኬት (Measurement)",
+          C: "ሐ) መንደፍ /ንድፍ/ (Construction)",
+          D: "መ) ስሌት (Calculation)"
+        },
+        correctAnswer: "C",
+        explainAm: "ደረጃ ባልወጣላቸው (መለካት በማይችሉ) መሣሪያዎች ለምሳሌ ማስመሪያ (ያለ ቁጥር) እና ኮምፓስን በመጠቀም ምስሎችን መሥራት መንደፍ (Construction) ይባላል።",
+        explainEn: "Geometric construction (መንደፍ) is the process of drawing precise figures using only a compass and an unmarked straightedge."
+      },
+      {
+        id: 6,
+        question: "ስለቤታችን ወለል፣ የመጽሐፍ ገጽ፣ መስኮት ወይም ጥቁር ሰሌዳ ስንናገር ስለ የትኛው የጂኦሜትሪ ፅንሰ-ሀሳብ እያወራን ነው?",
+        options: {
+          A: "ሀ) ነጥብ (Point)",
+          B: "ለ) ቀጥታ መስመር (Straight Line)",
+          C: "ሐ) ጨረር (Ray)",
+          D: "መ) ጠለል (Plane)"
+        },
+        correctAnswer: "D",
+        explainAm: "እነዚህ ዝርግ ነገሮች በሙሉ የጠለል (Plane) ምሳሌዎች ናቸው።",
+        explainEn: "Flat surfaces like a floor, book page, or blackboard represent the geometric concept of a plane (ጠለል)."
+      },
+      {
+        id: 7,
+        question: "ሁለት ቀጥታ መስመሮች ሊቋረጡ የሚችሉት ቢበዛ በስንት ነጥብ ላይ ብቻ ነው?",
+        options: {
+          A: "ሀ) በሁለት ነጥብ",
+          B: "ለ) በአንድ ነጥብ",
+          C: "ሐ) በሶስት ነጥብ",
+          D: "መ) ማለቂያ በሌለው ነጥብ"
+        },
+        correctAnswer: "B",
+        explainAm: "ሁለት የማይደራረቡ ቀጥታ መስመሮች የሚገናኙት ወይም የሚቋረጡት ቢበዛ በአንድ የጋራ ነጥብ ላይ ብቻ ነው።",
+        explainEn: "Two distinct straight lines can intersect at most at exactly one single point."
+      },
+      {
+        id: 8,
+        question: "የጂኦሜትሪ የአነዳደፍ ዘዴን (ስልትን) ተጠቅሞ ንድፍን ለመሥራት ከሚያስፈልጉ ዋና ዋና መሣሪያዎች ውስጥ የማይመደበው የትኛው ነው?",
+        options: {
+          A: "ሀ) ማስመሪያ (Straightedge)",
+          B: "ለ) ኮምፓስ (Compass)",
+          C: "ሐ) የሾለ እርሳስ (Sharp Pencil)",
+          D: "መ) ካልኩሌተር (Calculator)"
+        },
+        correctAnswer: "D",
+        explainAm: "ካልኩሌተር ለሂሳባዊ ስሌት የሚያገለግል እንጂ ለጂኦሜትሪ ንድፍ ሥራ የሚያገለግል መሣሪያ አይደለም።",
+        explainEn: "A calculator is used for numerical computation, whereas straightedge, compass, and pencil are the core tools for geometric construction."
+      },
+      {
+        id: 9,
+        question: "በአንድ ጠለል ላይ የሚገኙና ምንጊዜም የማይቋረጡ ሁለት እና ከዚያ በላይ የሆኑ መስመሮች ምን ይባላሉ?",
+        options: {
+          A: "ሀ) ተቋራጭ መስመሮች",
+          B: "ለ) ትይዩ መስመሮች (Parallel Lines)",
+          C: "ሐ) ቀጤነክ መስመሮች",
+          D: "መ) አቋራጭ መስመሮች"
+        },
+        correctAnswer: "B",
+        explainAm: "በአንድ ጠለል ላይ የሚገኙና በምንም መልኩ ቢረዝሙ የማይቋረጡና በመካከላቸው ያለው ርቀት ሁልጊዜም እኩል የሆነ መስመሮች ትይዩ መስመሮች ይባላሉ።",
+        explainEn: "Parallel lines (ትይዩ መስመሮች) are lines in the same plane that never intersect, maintaining a constant distance from each other."
+      },
+      {
+        id: 10,
+        question: "በማዕዘናዊ አንግል (90°) ላይ የሚቋረጡ መስመሮች ምን ተብለው ይጠራሉ?",
+        options: {
+          A: "ሀ) ትይዩ መስመሮች",
+          B: "ለ) ቀጤነክ መስመሮች (Perpendicular Lines)",
+          C: "ሐ) ጨረሮች",
+          D: "መ) ዝርግ መስመሮች"
+        },
+        correctAnswer: "B",
+        explainAm: "በመካከላቸው $90^{\circ}$ (ማዕዘናዊ አንግል) በመሥራት የሚቋረጡ ሁለት ቀጥታ መስመሮች ቀጤነክ መስመሮች ይባላሉ።",
+        explainEn: "Perpendicular lines (ቀጤነክ መስመሮች) are two lines that intersect to form a right angle ($90^{\circ}$)."
+      },
+      {
+        id: 11,
+        question: "ውስን መስመርን መግመስ ማለት ምን ማለት ነው?",
+        options: {
+          A: "ሀ) መስመሩን ማርዘም",
+          B: "ለ) ወደ ሁለት እኩል ውስን መስመሮች መክፈል",
+          C: "ሐ) መስመሩን ማሳጠር",
+          D: "መ) ወደ ሶስት እኩል ክፍሎች መክፈል"
+        },
+        correctAnswer: "B",
+        explainAm: "ውስን መስመርን መግመስ (Bisecting) ማለት መስመሩን በትክክል በግማሽ በመክፈል ወደ ሁለት እኩል ክፍሎች ማካፈል ማለት ነው።",
+        explainEn: "To bisect a line segment means to divide it into exactly two equal sub-segments at its midpoint."
+      },
+      {
+        id: 12,
+        question: "መስመር ሀ ለመስመር ለ ቀጤነክ መሆኑን በምልክት ለመግለጽ የትኛው ትክክል ነው?",
+        options: {
+          A: "ሀ) ሀ ⊥ ለ",
+          B: "ለ) ሀ || ለ",
+          C: "ሐ) ሀ x ለ",
+          D: "መ) ሀ = ለ"
+        },
+        correctAnswer: "A",
+        explainAm: "ቀጤነክነትን ለመግለጽ የምንጠቀምበት ምልክት '⊥' ነው። ስለዚህ ሀ ⊥ ለ ማለት 'መስመር ሀ ለመስመር ለ ቀጤነክ ነው' ማለት ነው።",
+        explainEn: "The standard mathematical symbol for perpendicularity is '⊥'. Thus, ሀ ⊥ ለ indicates that line ሀ is perpendicular to line ለ."
+      },
+      {
+        id: 13,
+        question: "የኮምፓስ ሹል ጫፍ ከማስመሪያው 0 ላይ በመውጋት የምንፈልገውን የራዲየስ መጠን ማስተካከል ጥቅሙ ምንድነው?",
+        options: {
+          A: "ሀ) መስመር ለመሰረዝ",
+          B: "ለ) የኮምፓሱን ክፍተት በትክክለኛው ልኬት ለመዘርጋት",
+          C: "ሐ) አንግል ለማንበብ",
+          D: "መ) ወረቀቱን ለመቁረጥ"
+        },
+        correctAnswer: "B",
+        explainAm: "የኮምፓስ ሹል ጫፍ በማስመሪያው የዜሮ ምልክት ላይ አድርጎ ሌላኛውን ጫፍ በመዘርጋት የምንፈልገውን ትክክለኛ የርዝመት ልኬት (ራዲየስ) ለማስተካከል ይረዳል።",
+        explainEn: "Placing the sharp point of a compass on the 0 mark of a ruler is used to precisely measure and set the compass span to the desired radius length."
+      },
+      {
+        id: 14,
+        question: "ውስን መስመር ሸቀን በኮምፓስ ለመግመስ ቅስት በሚሰራበት ጊዜ ኮምፓሱ መከፈት ያለበት በግምት ምን ያህል ነው?",
+        options: {
+          A: "ሀ) ከጠቅላላ ርዝመቱ ከግማሽ በታች",
+          B: "ለ) ከውስን መስመሩ ግማሽ ርዝመት በለጥ ያለ",
+          C: "ሐ) በትክክል 1 ሳ.ሜ ብቻ",
+          D: "መ) ከጠቅላላ ርዝመቱ ሶስት እጥፍ"
+        },
+        correctAnswer: "B",
+        explainAm: "በሁለቱም ጫፎች (ሸ እና ቀ) ላይ በመንቆር የሚሰሩት ቅስቶች እንዲገናኙ ከተፈለገ የኮምፓሱ ክፍተት ከግማሽ ርዝመት የበለጠ (more than half) መሆን አለበት።",
+        explainEn: "To construct a perpendicular bisector, the compass span must be adjusted to be more than half the length of the line segment so that the arcs intersect."
+      },
+      {
+        id: 15,
+        question: "ነጥብ ወ የውስን መስመር ሸቀ አጋማሽ (መካከለኛ ነጥብ) ቢሆን እና የ ሸወ ርዝመት 7 ሳ.ሜ ቢሆን፣ የጠቅላላው ሸቀ ርዝመት ስንት ይሆናል?",
+        options: {
+          A: "ሀ) 3.5 ሳ.ሜ",
+          B: "ለ) 7 ሳ.ሜ",
+          C: "ሐ) 14 ሳ.ሜ",
+          D: "መ) 21 ሳ.ሜ"
+        },
+        correctAnswer: "C",
+        explainAm: "ወ መካከለኛ ነጥብ ከሆነ ሸወ = ወቀ = 7 ሳ.ሜ ነው። ስለዚህ ጠቅላላው ሸቀ = 7 + 7 = 14 ሳ.ሜ ይሆናል።",
+        explainEn: "Since point ወ is the midpoint, the total length of segment ሸቀ is twice the length of segment ሸወ ($2 \times 7\text{ cm} = 14\text{ cm}$)."
+      },
+      {
+        id: 16,
+        question: "ከተሰጠው ጥያቄ ቁጥር 15 በመነሳት፣ የ ወቀ ርዝመት ስንት ሳ.ሜ ይሆናል?",
+        options: {
+          A: "ሀ) 7 ሳ.ሜ",
+          B: "ለ) 14 ሳ.ሜ",
+          C: "ሐ) 3.5 ሳ.ሜ",
+          D: "መ) ዐ ሳ.ሜ"
+        },
+        correctAnswer: "A",
+        explainAm: "ወ መካከለኛ ነጥብ ስለሆነ ሸወ እና ወቀ እኩል ርዝመት አላቸው። ስለዚህ ሸወ 7 ሳ.ሜ ከሆነ ወቀ እንዲሁ 7 ሳ.ሜ ነው።",
+        explainEn: "As ወ is the midpoint of segment ሸቀ, the subsegments ሸወ and ወቀ are equal in length, meaning ወቀ is also exactly 7 cm."
+      },
+      {
+        id: 17,
+        question: "ማስመሪያ እና ሴት ስኩየርን (Set Square) በመጠቀም ከተሰጠ መስመር ውጭ በሆነ ነጥብ በኩል ምን ዓይነት መስመር መስራት ይቻላል?",
+        options: {
+          A: "ሀ) ትይዩ መስመር ብቻ",
+          B: "ለ) ቀጤነክ መስመር ብቻ",
+          C: "ሐ) ትይዩ እና ቀጤነክ መስመሮችን",
+          D: "መ) ምንም ዓይነት መስመር መስራት አይቻልም"
+        },
+        correctAnswer: "C",
+        explainAm: "ማስመሪያ እና ሴት ስኩየርን (የማዕዘን ማስመሪያ) በማጣመር ከተሰጠ መስመር ውጪ ባለ ነጥብ በኩል ትይዩ መስመርንም ሆነ ቀጤነክ መስመርን መስራት እንችላለን።",
+        explainEn: "Using a ruler and a set-square combination allows us to construct both parallel lines and perpendicular lines passing through a given external point."
+      },
+      {
+        id: 18,
+        question: "ቀጤነክ መስመሮችን በመጠቀም የትኛውን ባለ አራት ጎን የጂኦሜትሪ ምስል በትክክል መንደፍ ይቻላል?",
+        options: {
+          A: "ሀ) ካሬ (Square)",
+          B: "ለ) ጎነሶስት (Triangle)",
+          C: "ሐ) ክበብ (Circle)",
+          D: "መ) ጨረር (Ray)"
+        },
+        correctAnswer: "A",
+        explainAm: "ካሬ ሁሉም ጎኖቹ ቀጤነክ (ማዕዘናዊ) ስለሆኑ ቀጤነክ መስመሮችን በመጠቀም ካሬን በትክክል መንደፍ ይቻላል።",
+        explainEn: "Since a square contains four $90^{\circ}$ (right) angles, we can precisely construct a square using perpendicular lines."
+      },
+      {
+        id: 19,
+        question: "ሁለት እና ከዚያ በላይ የሆኑ ቀጥታ መስመሮች በማንኛውም አንድ የጋራ ነጥብ ላይ የሚገናኙ ከሆነ ምን ይባላሉ?",
+        options: {
+          A: "ሀ) ተቋራጭ መስመሮች (Intersecting Lines)",
+          B: "ለ) ትይዩ መስመሮች (Parallel Lines)",
+          C: "ሐ) ዝርግ መስመሮች",
+          D: "መ) ጨረሮች"
+        },
+        correctAnswer: "A",
+        explainAm: "በአንድ የጋራ ነጥብ ላይ የሚገናኙ ወይም የሚቋረጡ መስመሮች ተቋራጭ መስመሮች ይባላሉ።",
+        explainEn: "Intersecting lines (ተቋራጭ መስመሮች) are lines that share a single common point of intersection."
+      },
+      {
+        id: 20,
+        question: "ርዝመቱ 12 ሳ.ሜ የሆነን ውስን መስመር ለሁለት እኩል ቦታ ብንገምሰው፣ እያንዳንዱ ክፍል ስንት ሳ.ሜ ይሆናል?",
+        options: {
+          A: "ሀ) 6 ሳ.ሜ",
+          B: "ለ) 4 ሳ.ሜ",
+          C: "ሐ) 8 ሳ.ሜ",
+          D: "መ) 24 ሳ.ሜ"
+        },
+        correctAnswer: "A",
+        explainAm: "12 ሳ.ሜ በሁለት ሲካፈል (ሲገመስ)፡ $12 \div 2 = 6$ ሳ.ሜ ይሆናል።",
+        explainEn: "Bisecting a 12 cm segment splits it into two equal parts of 6 cm each ($12 \div 2 = 6\text{ cm}$)."
+      },
+      {
+        id: 21,
+        question: "ሁለት ውስን መስመሮች ወይም ጨረሮች የጋራ መነሻ ነጥብ ሲኖራቸው ምን ይሠራሉ?",
+        options: {
+          A: "ሀ) አንግል (Angle)",
+          B: "ለ) ጠለል (Plane)",
+          C: "ሐ) ነጥብ (Point)",
+          D: "መ) ካሬ (Square)"
+        },
+        correctAnswer: "A",
+        explainAm: "ሁለት ጨረሮች ወይም መስመሮች በአንድ የጋራ መነሻ ነጥብ ላይ ሲገናኙ የሚፈጥሩት ክፍተት 'አንግል' ይባላል።",
+        explainEn: "An angle (አንግል) is formed by two rays or line segments sharing a common endpoint."
+      },
+      {
+        id: 22,
+        question: "አንግልን የሚሰሩት ውስን መስመሮች ወይም ጨረሮች የሚገናኙበት የጋራ ነጥብ ምን ይባላል?",
+        options: {
+          A: "ሀ) መለያያ /ነቁጥ/ (Vertex)",
+          B: "ለ) ራዲየስ (Radius)",
+          C: "ሐ) ዲያሜትር (Diameter)",
+          D: "መ) ጠለል"
+        },
+        correctAnswer: "A",
+        explainAm: "የአንግሉ ጎኖች (ጨረሮች) የሚገናኙበት የጋራ መነሻ ነጥብ መለያያ ወይም ነቁጥ (Vertex) ይባላል።",
+        explainEn: "The common endpoint where the two sides of an angle meet is called the vertex (መለያያ/ነቁጥ)."
+      },
+      {
+        id: 23,
+        question: "አንድ አንግል ስንት ጎኖች እና ስንት መለያያ (ነቁጥ) አለው?",
+        options: {
+          A: "ሀ) 2 ጎኖች እና 1 መለያያ",
+          B: "ለ) 1 ጎን እና 2 መለያያ",
+          C: "ሐ) 3 ጎኖች እና 2 መለያያ",
+          D: "መ) 2 ጎኖች እና 2 መለያያ"
+        },
+        correctAnswer: "A",
+        explainAm: "ማንኛውም አንግል ሁለት ጎኖች (Sides) እና አንድ የጋራ መጋጠሚያ ነጥብ ወይም መለያያ (Vertex) አለው።",
+        explainEn: "Every angle consists of exactly 2 sides (rays or segments) and 1 vertex."
+      },
+      {
+        id: 24,
+        question: "የአንግልን ልኬት መጠን በትክክል ለመለካት የምንጠቀምበት የጂኦሜትሪ መሣሪያ የትኛው ነው?",
+        options: {
+          A: "ሀ) ፕሮትራክተር (Protractor)",
+          B: "ለ) ማስመሪያ (Ruler)",
+          C: "ሐ) ኮምፓስ (Compass)",
+          D: "መ) ሴት ስኩየር (Set Square)"
+        },
+        correctAnswer: "A",
+        explainAm: "የአንግሎችን መጠን በዲግሪ ለመለካት የምንጠቀምበት መሣሪያ ፕሮትራክተር ይባላል።",
+        explainEn: "A protractor (ፕሮትራክተር) is the specialized geometry instrument used to measure the size of an angle in degrees."
+      },
+      {
+        id: 25,
+        question: "ፕሮትራክተር የግማሸ ክብ ቅርጽ ያለው ሲሆን፣ የሚይዘው የዲግሪ መጠን ከስንት እስከ ስንት ነው?",
+        options: {
+          A: "ሀ) ከ 0° እስከ 180°",
+          B: "ለ) ከ 0° እስከ 90°",
+          C: "ሐ) ከ 0° እስከ 360°",
+          D: "መ) ከ 90° እስከ 180°"
+        },
+        correctAnswer: "A",
+        explainAm: "ፕሮትራክተር የግማሽ ክብ ቅርጽ ያለው ሆኖ በላዩ ላይ ከ $0^{\circ}$ እስከ $180^{\circ}$ የሚደርሱ ምልክቶች (ልኬቶች) አሉት።",
+        explainEn: "A standard semi-circular protractor is scaled from $0^{\circ}$ up to $180^{\circ}$."
+      },
+      {
+        id: 26,
+        question: "ልኬቱ በ 0° እና በ 90° መካከል የሆነ አንግል ምን ዓይነት አንግል ይባላል?",
+        options: {
+          A: "ሀ) ሹል አንግል (Acute Angle)",
+          B: "ለ) ማዕዘናዊ አንግል (Right Angle)",
+          C: "ሐ) ዝርጥ አንግል (Obtuse Angle)",
+          D: "መ) ዝርግ አንግል (Straight Angle)"
+        },
+        correctAnswer: "A",
+        explainAm: "ከ $0^{\circ}$ የሚበልጥ ነገር ግን ከ $90^{\circ}$ የሚያንስ አንግል ሹል አንግል (Acute angle) ይባላል።",
+        explainEn: "An angle whose measure is strictly between $0^{\circ}$ and $90^{\circ}$ is called an acute angle (ሹል አንግል)."
+      },
+      {
+        id: 27,
+        question: "ልኬቱ በትክክል 90° የሆነ አንግል ምን ይባላል?",
+        options: {
+          A: "ሀ) ማዕዘናዊ አንግል (Right Angle)",
+          B: "ለ) ሹል አንግል (Acute Angle)",
+          C: "ሐ) ዝርጥ አንግል (Obtuse Angle)",
+          D: "መ) ጥምዝ አንግል (Reflex Angle)"
+        },
+        correctAnswer: "A",
+        explainAm: "በትክክል ልኬቱ $90^{\circ}$ የሆነ አንግል ማዕዘናዊ አንግል (Right Angle) ይባላል።",
+        explainEn: "An angle whose measure is exactly $90^{\circ}$ is called a right angle (ማዕዘናዊ አንግል)."
+      },
+      {
+        id: 28,
+        question: "ልኬቱ ከ 90° የሚበልጥ ነገር ግን ከ 180° የሚያንስ አንግል ምን ዓይነት አንግል ይባላል?",
+        options: {
+          A: "ሀ) ዝርጥ አንግል (Obtuse Angle)",
+          B: "ለ) ዝርግ አንግል (Straight Angle)",
+          C: "ሐ) ሹል አንግል (Acute Angle)",
+          D: "መ) ጥምዝ አንግል (Reflex Angle)"
+        },
+        correctAnswer: "A",
+        explainAm: "ከ $90^{\circ}$ የሚበልጥ እና ከ $180^{\circ}$ የሚያንስ አንግል ዝርጥ አንግል (Obtuse Angle) ይባላል።",
+        explainEn: "An angle measuring greater than $90^{\circ}$ but less than $180^{\circ}$ is classified as an obtuse angle (ዝርጥ አንግል)."
+      },
+      {
+        id: 29,
+        question: "ልኬቱ በትክክል 180° የሆነ አንግል ምን ተብሎ ይጠራል?",
+        options: {
+          A: "ሀ) ዝርግ አንግል (Straight Angle)",
+          B: "ለ) ማዕዘናዊ አንግል (Right Angle)",
+          C: "ሐ) ዝርጥ አንግል (Obtuse Angle)",
+          D: "መ) ጥምዝ አንግል (Reflex Angle)"
+        },
+        correctAnswer: "A",
+        explainAm: "በትክክል $180^{\circ}$ የሆነ አንግል ዝርግ አንግል (Straight Angle) ይባላል፤ ይህም ቀጥተኛ መስመር ይሰጣል።",
+        explainEn: "An angle of exactly $180^{\circ}$ is called a straight angle (ዝርግ አንግል), which forms a straight line."
+      },
+      {
+        id: 30,
+        question: "ልኬቱ በ 180° እና በ 360° መካከል የሆነ አንግል ምን ይባላል?",
+        options: {
+          A: "ሀ) ጥምዝ አንግል (Reflex Angle)",
+          B: "ለ) ዝርጥ አንግል (Obtuse Angle)",
+          C: "ሐ) ዝርግ አንግል (Straight Angle)",
+          D: "መ) ማዕዘናዊ አንግል (Right Angle)"
+        },
+        correctAnswer: "A",
+        explainAm: "ልኬቱ ከ $180^{\circ}$ የሚበልጥ ነገር ግን ከ $360^{\circ}$ የሚያንስ አንግል ጥምዝ አንግል (Reflex Angle) ይባላል።",
+        explainEn: "An angle whose measure is between $180^{\circ}$ and $360^{\circ}$ is called a reflex angle (ጥምዝ አንግል)."
+      },
+      {
+        id: 31,
+        question: "ከሚከተሉት የአንግል ልኬቶች ውስጥ የሹል አንግል ምሳሌ የትኛው ነው?",
+        options: {
+          A: "ሀ) 45°",
+          B: "ለ) 90°",
+          C: "ሐ) 120°",
+          D: "መ) 180°"
+        },
+        correctAnswer: "A",
+        explainAm: "$45^{\circ}$ ከ $0^{\circ}$ እስከ $90^{\circ}$ መካከል ስለሚገኝ ሹል አንግል ነው። $90^{\circ}$ ማዕዘናዊ፣ $120^{\circ}$ ዝርጥ፣ $180^{\circ}$ ደግሞ ዝርግ አንግል ናቸው።",
+        explainEn: "$45^{\circ}$ is less than $90^{\circ}$, making it an acute angle. The others are right ($90^{\circ}$), obtuse ($120^{\circ}$), and straight ($180^{\circ}$) angles."
+      },
+      {
+        id: 32,
+        question: "ከሚከተሉት ልኬቶች ውስጥ የዝርጥ አንግል የሆነው የትኛው ነው?",
+        options: {
+          A: "ሀ) 145°",
+          B: "ለ) 75°",
+          C: "ሐ) 90°",
+          D: "መ) 210°"
+        },
+        correctAnswer: "A",
+        explainAm: "$145^{\circ}$ ከ $90^{\circ}$ በላይ እና ከ $180^{\circ}$ በታች ስለሆነ የዝርጥ አንግል ምሳሌ ነው።",
+        explainEn: "$145^{\circ}$ lies between $90^{\circ}$ and $180^{\circ}$, defining it as an obtuse angle."
+      },
+      {
+        id: 33,
+        question: "የአንድ ሙሉ ክብ ቅርጽ ያለው የአንግል ልኬት ጠቅላላ መጠኑ ስንት ዲግሪ ነው?",
+        options: {
+          A: "ሀ) 360°",
+          B: "ለ) 90°",
+          C: "ሐ) 180°",
+          D: "መ) 270°"
+        },
+        correctAnswer: "A",
+        explainAm: "የአንድ ሙሉ ክብ ዙሪያ ጠቅላላ አንግል $360^{\circ}$ (Full rotation) ነው።",
+        explainEn: "A complete circle or a full rotation measures exactly $360^{\circ}$."
+      },
+      {
+        id: 34,
+        question: "አንዳንድ ጊዜ አንግሎችን ለመሰየም የምንጠቀምባቸው አልፋ (α)፣ ቤታ (β) እና ቴታ (θ) የየትኛው ቋንቋ ፊደላት ናቸው?",
+        options: {
+          A: "ሀ) የግሪክ (Greek)",
+          B: "ለ) የእንግሊዘኛ (English)",
+          C: "ሐ) የላቲን (Latin)",
+          D: "መ) የዓረብኛ (Arabic)"
+        },
+        correctAnswer: "A",
+        explainAm: "አልፋ (α)፣ ቤታ (β)፣ ቴታ (θ) እና ሌሎችም ምልክቶች በሳይንስና ሂሳብ ውስጥ የሚያገለግሉ የግሪክ ፊደላት ናቸው።",
+        explainEn: "Alpha (α), Beta (β), and Theta (θ) are letters from the Greek alphabet commonly used in mathematics to represent angle variables."
+      },
+      {
+        id: 35,
+        question: "አንግልን መግመስ ማለት ምን ማለት ነው?",
+        options: {
+          A: "ሀ) አንግሉን ለሁለት እኩል ትናንሽ አንግሎች መክፈል",
+          B: "ለ) አንግሉን በኮምፓስ ማጥፋት",
+          C: "ሐ) የአንግሉን ጎኖች ማርዘም",
+          D: "መ) የአንግሉን ልኬት በእጥፍ መጨመር"
+        },
+        correctAnswer: "A",
+        explainAm: "አንግልን መግመስ (Bisecting an angle) ማለት የተሰጠውን አንግል በትክክል ለሁለት እኩል የሆኑ ትናንሽ አንግሎች መክፈል ነው።",
+        explainEn: "Angle bisection means dividing a single angle into two adjacent, congruent (equal) angles."
+      },
+      {
+        id: 36,
+        question: "የሁለት አንግሎች ልኬት ድምር 90° ሲሆን፣ አንግሎቹ ምን ይባላሉ?",
+        options: {
+          A: "ሀ) ቀጤ አሟይ አንግሎች (Complementary Angles)",
+          B: "ለ) ዝርግ አሟይ አንግሎች (Supplementary)",
+          C: "ሐ) ጥምዝ አንግሎች",
+          D: "መ) ተጓዳኝ መስመሮች"
+        },
+        correctAnswer: "A",
+        explainAm: "የሁለት አንግሎች ልኬት ድምር $90^{\circ}$ የሚሞላ ከሆነ 'ቀጤ አሟይ' (Complementary) አንግሎች ይባላሉ።",
+        explainEn: "If the sum of the measures of two angles is $90^{\circ}$, they are called complementary angles (ቀጤ አሟይ)."
+      },
+      {
+        id: 37,
+        question: "የሁለት አንግሎች ልኬት ድምር 180° ሲሆን፣ አንግሎቹ ምን ተብለው ይጠራሉ?",
+        options: {
+          A: "ሀ) ዝርግ አሟይ አንግሎች (Supplementary Angles)",
+          B: "ለ) ቀጤ አሟይ አንግሎች",
+          C: "ሐ) ሹል አንግሎች",
+          D: "መ) ሙሉ አንግሎች"
+        },
+        correctAnswer: "A",
+        explainAm: "የሁለት አንግሎች ልኬት ድምር $180^{\circ}$ የሚሞላ ከሆነ 'ዝርግ አሟይ' (Supplementary) አንግሎች ይባላሉ።",
+        explainEn: "If the sum of the measures of two angles is $180^{\circ}$, they are called supplementary angles (ዝርግ አሟይ)."
+      },
+      {
+        id: 38,
+        question: "የ 60° አንግል ቀጤ አሟይ (Complementary) አንግል ስንት ዲግሪ ነው?",
+        options: {
+          A: "ሀ) 30°",
+          B: "ለ) 120°",
+          C: "ሐ) 40°",
+          D: "መ) 300°"
+        },
+        correctAnswer: "A",
+        explainAm: "ቀጤ አሟይ ድምሩ $90^{\circ}$ ነው። ስለዚህ፡ $90^{\circ} - 60^{\circ} = 30^{\circ}$ ይሆናል።",
+        explainEn: "Complementary angles sum to $90^{\circ}$. Thus, the complement of $60^{\circ}$ is $90^{\circ} - 60^{\circ} = 30^{\circ}$."
+      },
+      {
+        id: 39,
+        question: "የ 74° ቀጤ አሟይ አንግል ስንት ዲግሪ ነው?",
+        options: {
+          A: "ሀ) 16°",
+          B: "ለ) 106°",
+          C: "ሐ) 26°",
+          D: "መ) 90°"
+        },
+        correctAnswer: "A",
+        explainAm: "ቀጤ አሟይ ለማግኘት፡ $90^{\circ} - 74^{\circ} = 16^{\circ}$ ይሆናል።",
+        explainEn: "To find the complementary angle, subtract the given angle from $90^{\circ}$: $90^{\circ} - 74^{\circ} = 16^{\circ}$."
+      },
+      {
+        id: 40,
+        question: "የ 150° ዝርግ አሟይ (Supplementary) አንግል ስንት ዲግሪ ይሆናል?",
+        options: {
+          A: "ሀ) 30°",
+          B: "ለ) 40°",
+          C: "ሐ) 50°",
+          D: "መ) 60°"
+        },
+        correctAnswer: "A",
+        explainAm: "ዝርግ አሟይ ድምሩ $180^{\circ}$ ነው። ስለዚህ፡ $180^{\circ} - 150^{\circ} = 30^{\circ}$ ይሆናል።",
+        explainEn: "Supplementary angles sum to $180^{\circ}$. The supplement of $150^{\circ}$ is $180^{\circ} - 150^{\circ} = 30^{\circ}$."
+      },
+      {
+        id: 41,
+        question: "የ 45° ዝርግ አሟይ አንግል ስንት ዲግሪ ነው?",
+        options: {
+          A: "ሀ) 135°",
+          B: "ለ) 45°",
+          C: "ሐ) 55°",
+          D: "መ) 315°"
+        },
+        correctAnswer: "A",
+        explainAm: "የ $45^{\circ}$ ዝርግ አሟይ አንግል፡ $180^{\circ} - 45^{\circ} = 135^{\circ}$ ነው።",
+        explainEn: "The supplementary angle is calculated as $180^{\circ} - 45^{\circ} = 135^{\circ}$."
+      },
+      {
+        id: 42,
+        question: "አንድ አንግል እና ቀጤ አሟዩ እኩል ከሆኑ፣ የዚህ አንግል ልኬት ስንት ነው?",
+        options: {
+          A: "ሀ) 45°",
+          B: "ለ) 30°",
+          C: "ሐ) 60°",
+          D: "መ) 90°"
+        },
+        correctAnswer: "A",
+        explainAm: "ሁለት እኩል አንግሎች ተደምረው $90^{\circ}$ የሚሰጡ ከሆነ እያንዳንዱ $45^{\circ}$ ነው ($45^{\circ} + 45^{\circ} = 90^{\circ}$)።",
+        explainEn: "If an angle is equal to its complement, then $x + x = 90^{\circ} \implies 2x = 90 \implies x = 45^{\circ}$."
+      },
+      {
+        id: 43,
+        question: "አንድ አንግል እና ዝርግ አሟዩ እኩል ከሆኑ፣ አንግሉ ምን ዓይነት አንግል ነው?",
+        options: {
+          A: "ሀ) ማዕዘናዊ አንግል (Right Angle)",
+          B: "ለ) ሹል አንግል (Acute Angle)",
+          C: "ሐ) ዝርጥ አንግል (Obtuse Angle)",
+          D: "መ) ዝርግ አንግል (Straight Angle)"
+        },
+        correctAnswer: "A",
+        explainAm: "አንድ አንግል ከዝርግ አሟዩ ጋር እኩል ከሆነ ልኬቱ $90^{\circ}$ መሆን አለበት ($90^{\circ} + 90^{\circ} = 180^{\circ}$); ይህም ማዕዘናዊ አንግል ይባላል።",
+        explainEn: "If an angle is equal to its supplement, its measure is $90^{\circ}$ ($180^{\circ} \div 2$), which constitutes a right angle (ማዕዘናዊ አንግል)."
+      },
+      {
+        id: 44,
+        question: "ልኬቱ 105° የሆነ አንግል ለሁለት እኩል ቦታ ቢገመስ፣ የእያንዳንዱ ትናንሽ አንግል ልኬት ስንት ይሆናል?",
+        options: {
+          A: "ሀ) 52.5°",
+          B: "ለ) 50°",
+          C: "ሐ) 55°",
+          D: "መ) 210°"
+        },
+        correctAnswer: "A",
+        explainAm: "$105^{\circ}$ ለሁለት እኩል ሲካፈል፡ $105^{\circ} \div 2 = 52.5^{\circ}$ ይሆናል።",
+        explainEn: "Dividing $105^{\circ}$ into two equal parts yields $105^{\circ} \div 2 = 52.5^{\circ}$ per angle."
+      },
+      {
+        id: 45,
+        question: "የ 356.7° አንግል ምን ዓይነት አንግል ተብሎ ይመደባል?",
+        options: {
+          A: "ሀ) ጥምዝ አንግል (Reflex Angle)",
+          B: "ለ) ዝርጥ አንግል (Obtuse Angle)",
+          C: "ሐ) ዝርግ አንግል (Straight)",
+          D: "መ) ማዕዘናዊ አንግል (Right)"
+        },
+        correctAnswer: "A",
+        explainAm: "$356.7^{\circ}$ ከ $180^{\circ}$ በላይ እና ከ $360^{\circ}$ በታች በመሆኑ ጥምዝ አንግል (Reflex Angle) ይባላል።",
+        explainEn: "Since $356.7^{\circ}$ is between $180^{\circ}$ and $360^{\circ}$, it is categorized as a reflex angle."
+      },
+      {
+        id: 46,
+        question: "የካሬ ዙሪያን (Perimeter) ለመፈለግ የምንጠቀምበት ትክክለኛው ቀመር የትኛው ነው? (እዚህ ጋር 'ጎ' የጎን ርዝመት ነው)",
+        options: {
+          A: "ሀ) ዙሪያ = 4 × ጎ",
+          B: "ለ) ዙሪያ = 2 × ጎ",
+          C: "ሐ) ዙሪያ = ጎ × ጎ (ጎ²)",
+          D: "መ) ዙሪያ = 4 + ጎ"
+        },
+        correctAnswer: "A",
+        explainAm: "ካሬ አራት እኩል ጎኖች ስሉት ዙሪያው የአራቱም ጎኖች ርዝመት ድምር ነው፤ ይህም 4 ሲባዛ በጎን ርዝመት ($4 \times \text{ጎ}$) ይሆናል።",
+        explainEn: "A square has 4 equal sides, so its perimeter is four times the side length ($\text{Perimeter} = 4s$ or $4 \times \text{ጎ}$)."
+      },
+      {
+        id: 47,
+        question: "የሬክታንግል ዙሪያን ለመፈለግ የሚያገለግለው ትክክለኛ ቀመር የትኛው ነው? (ረ = ርዝመት፣ ወ = ወርድ)",
+        options: {
+          A: "ሀ) ዙሪያ = 2(ረ + ወ)",
+          B: "ለ) ዙሪያ = ረ × ወ",
+          C: "ሐ) ዙሪያ = 2ረ + ወ",
+          D: "መ) ዙሪያ = ረ + ወ"
+        },
+        correctAnswer: "A",
+        explainAm: "ሬክታንግል ሁለት ተቃራኒ ርዝመቶችና ሁለት ተቃራኒ ወርዶች ስላሉት ዙሪያው፡ $2(\text{ርዝመት} + \text{ወርድ})$ ወይም $2(\text{ረ} + \text{ወ})$ ይሆናል።",
+        explainEn: "The perimeter of a rectangle is calculated as twice the sum of its length and width: $\text{Perimeter} = 2(\text{l} + \text{w})$."
+      },
+      {
+        id: 48,
+        question: "የካሬ ስፋትን (Area) ለመፈለግ የምንጠቀምበት ቀመር የትኛው ነው?",
+        options: {
+          A: "ሀ) ስፋት = ጎ × ጎ (ጎ²)",
+          B: "ለ) ስፋት = 4 × ጎ",
+          C: "ሐ) ስፋት = 2 × ጎ",
+          D: "መ) ስፋት = ጎ + ጎ"
+        },
+        correctAnswer: "A",
+        explainAm: "የካሬ ስፋት (Area) የአንድ ጎን ርዝመት በራሱ ሲባዛ ነው (ጎ × ጎ ወይም $\text{ጎ}^2$)።",
+        explainEn: "The area of a square is determined by multiplying the side length by itself ($\text{Area} = \text{side} \times \text{side}$ or $\text{s}^2$)."
+      },
+      {
+        id: 49,
+        question: "የሬክታንግል ስፋትን ለመፈለግ የምንጠቀምበት ቀመር የትኛው ነው?",
+        options: {
+          A: "ሀ) ስፋት = ርዝመት (ረ) × ወርድ (ወ)",
+          B: "ለ) ስፋት = 2(ረ + ወ)",
+          C: "ሐ) ስፋት = ረ + ወ",
+          D: "መ) ስፋት = ረ² × ወ²"
+        },
+        correctAnswer: "A",
+        explainAm: "የሬክታንግል ስፋት (Area) ርዝመቱን በወርዱ በማባዛት ይገኛል (ረ × ወ)።",
+        explainEn: "The area of a rectangle is found by multiplying its length by its width ($\text{Area} = \text{length} \times \text{width}$)."
+      },
+      {
+        id: 50,
+        question: "የጎን ርዝመቱ 5 ሳ.ሜ የሆነ ካሬ ዙሪያ ስንት ሳ.ሜ ይሆናል?",
+        options: {
+          A: "ሀ) 20 ሳ.ሜ",
+          B: "ለ) 10 ሳ.ሜ",
+          C: "ሐ) 25 ሳ.ሜ",
+          D: "መ) 15 ሳ.ሜ"
+        },
+        correctAnswer: "A",
+        explainAm: "የካሬ ዙሪያ = $4 \times \text{ጎ} = 4 \times 5 = 20$ ሳ.ሜ ይሆናል።",
+        explainEn: "Perimeter of a square = $4 \times \text{side} = 4 \times 5\text{ cm} = 20\text{ cm}$."
+      },
+      {
+        id: 51,
+        question: "የጎን ርዝመቱ 6 ሳ.ሜ የሆነ ካሬ ስፋት ስንት ካሬ ሳ.ሜ (ሳ.ሜ²) ይሆናል?",
+        options: {
+          A: "ሀ) 36 ሳ.ሜ²",
+          B: "ለ) 24 ሳ.ሜ²",
+          C: "ሐ) 12 ሳ.ሜ²",
+          D: "መ) 18 ሳ.ሜ²"
+        },
+        correctAnswer: "A",
+        explainAm: "የካሬ ስፋት = $\text{ጎ} \times \text{ጎ} = 6 \times 6 = 36$ ሳ.ሜ² ይሆናል።",
+        explainEn: "Area of a square = $\text{side} \times \text{side} = 6\text{ cm} \times 6\text{ cm} = 36\text{ cm}^2$."
+      },
+      {
+        id: 52,
+        question: "ርዝመቱ 8 ሳ.ሜ እና ወርዱ 4 ሳ.ሜ የሆነ ሬክታንግል ዙሪያ ስንት ሳ.ሜ ነው?",
+        options: {
+          A: "ሀ) 24 ሳ.ሜ",
+          B: "ለ) 12 ሳ.ሜ",
+          C: "ሐ) 32 ሳ.ሜ",
+          D: "መ) 16 ሳ.ሜ"
+        },
+        correctAnswer: "A",
+        explainAm: "የሬክታንግል ዙሪያ = $2(\text{ረ} + \text{ወ}) = 2(8 + 4) = 2 \times 12 = 24$ ሳ.ሜ ይሆናል።",
+        explainEn: "Perimeter of a rectangle = $2(\text{length} + \text{width}) = 2(8 + 4) = 2(12) = 24\text{ cm}$."
+      },
+      {
+        id: 53,
+        question: "ርዝመቱ 10 ሳ.ሜ እና ወርዱ 5 ሳ.ሜ የሆነ ሬክታንግል ስፋት ስንት ሳ.ሜ² ይሆናል?",
+        options: {
+          A: "ሀ) 50 ሳ.ሜ²",
+          B: "ለ) 15 ሳ.ሜ²",
+          C: "ሐ) 30 ሳ.ሜ²",
+          D: "መ) 25 ሳ.ሜ²"
+        },
+        correctAnswer: "A",
+        explainAm: "የሬክታንግል ስፋት = $\text{ርዝመት} \times \text{ወርድ} = 10 \times 5 = 50$ ሳ.ሜ² ይሆናል።",
+        explainEn: "Area of a rectangle = $\text{length} \times \text{width} = 10\text{ cm} \times 5\text{ cm} = 50\text{ cm}^2$."
+      },
+      {
+        id: 54,
+        question: "የአንድ ካሬ ዙሪያ 28 ሳ.ሜ ቢሆን፣ የዚህ ካሬ የአንድ ጎን ርዝመት ስንት ሳ.ሜ ነው?",
+        options: {
+          A: "ሀ) 7 ሳ.ሜ",
+          B: "ለ) 14 ሳ.ሜ",
+          C: "ሐ) 6 ሳ.ሜ",
+          D: "መ) 8 ሳ.ሜ"
+        },
+        correctAnswer: "A",
+        explainAm: "ዙሪያ = $4 \times \text{ጎ}$ ከሆነ፣ $\text{ጎ} = \text{ዙሪያ} \div 4 = 28 \div 4 = 7$ ሳ.ሜ ይሆናል።",
+        explainEn: "Perimeter of a square = $4s$. Given $P = 28$, then $s = 28 \div 4 = 7\text{ cm}$."
+      },
+      {
+        id: 55,
+        question: "የሬክታንግል ስፋት 40 ሳ.ሜ² ቢሆን እና ርዝመቱ 8 ሳ.ሜ ቢሆን፣ ወርዱ ስንት ሳ.ሜ ይሆናል?",
+        options: {
+          A: "ሀ) 5 ሳ.ሜ",
+          B: "ለ) 32 ሳ.ሜ",
+          C: "ሐ) 48 ሳ.ሜ",
+          D: "መ) 10 ሳ.ሜ"
+        },
+        correctAnswer: "A",
+        explainAm: "ስፋት = $\text{ረ} \times \text{ወ}$ ስለሆነ፣ $\text{ወ} = \text{ስፋት} \div \text{ረ} = 40 \div 8 = 5$ ሳ.ሜ ይሆናል።",
+        explainEn: "Area of a rectangle = $\text{length} \times \text{width}$. Therefore, $\text{width} = \text{Area} \div \text{length} = 40 \div 8 = 5\text{ cm}$."
+      },
+      {
+        id: 56,
+        question: "አንድን ምስል ለሁለት እኩል የሚከፍል እና አንደኛው ክፍለ አካል በሌላኛው ላይ በትክክል እንዲደራረብ የሚያደርግ መስመር ምን ይባላል?",
+        options: {
+          A: "ሀ) የምጥጥን መስመር (Line of Symmetry)",
+          B: "ለ) ቀጤነክ መስመር (Perpendicular Line)",
+          C: "ሐ) ትይዩ መስመር (Parallel Line)",
+          D: "መ) የርዝመት መስመር"
+        },
+        correctAnswer: "A",
+        explainAm: "አንድን ምስል ለሁለት እኩል የሚከፍልና ሁለቱን ግማሾች በትክክል ተደራራቢ የሚያደርግ መስመር 'የምጥጥን መስመር' (Line of Symmetry) ይባላል።",
+        explainEn: "A line of symmetry (የምጥጥን መስመር) divides a figure into two congruent halves that match exactly when folded."
+      },
+      {
+        id: 57,
+        question: "አንድ መደበኛ ካሬ (Square) ስንት የምጥጥን መስመሮች (Lines of Symmetry) አሉት?",
+        options: {
+          A: "ሀ) 4",
+          B: "ለ) 2",
+          C: "ሐ) 1",
+          D: "መ) ማለቂያ የሌለው"
+        },
+        correctAnswer: "A",
+        explainAm: "አንድ መደበኛ ካሬ 4 የምጥጥን መስመሮች አሉት (ሁለት በጎኖቹ መካከለኛ ነጥብ በኩል፣ ሁለት ደግሞ በዲያጎናሎቹ በኩል ያልፋሉ)።",
+        explainEn: "A regular square has exactly 4 lines of symmetry: 2 vertical/horizontal and 2 diagonal."
+      },
+      {
+        id: 58,
+        question: "አንድ መደበኛ ሬክታንግል (Rectangle) ስንት የምጥጥን መስመሮች አሉት?",
+        options: {
+          A: "ሀ) 2",
+          B: "ለ) 4",
+          C: "ሐ) 1",
+          D: "መ) 0"
+        },
+        correctAnswer: "A",
+        explainAm: "ሬክታንግል 2 የምጥጥን መስመሮች አሉት (አግድም እና ቋሚ መስመሮች ብቻ)። ዲያጎናሎቹ እንደ ምጥጥን መስመር ሊያገለግሉ አይችሉም ምክንያቱም በዲያጎናሉ ብናጥፈው እርስ በእርስ ሙሉ ለሙሉ አይደራረቡም።",
+        explainEn: "A rectangle has exactly 2 lines of symmetry (one vertical and one horizontal passing through the midpoints of opposite sides)."
+      },
+      {
+        id: 59,
+        question: "ሶስቱም ጎኖቹ እኩል ያልሆኑ ጎነሦስት (Scalene Triangle) ስንት የምጥጥን መስመር አለው?",
+        options: {
+          A: "ሀ) 0",
+          B: "ለ) 1",
+          C: "ሐ) 2",
+          D: "መ) 3"
+        },
+        correctAnswer: "A",
+        explainAm: "የጎን ርዝመቱ በሙሉ የተለያየ ስለሆነ (Scalene) ምስሉን እኩል ለሁለት የሚከፍል ምንም አይነት የምጥጥን መስመር የለውም፤ ስለዚህ መልሱ 0 ነው።",
+        explainEn: "A scalene triangle has sides of all different lengths, resulting in 0 lines of symmetry."
+      },
+      {
+        id: 60,
+        question: "አንድ ሙሉ ክብ (Circle) በውስጡ ስንት የምጥጥን መስመሮች ሊኖሩት ይችላል?",
+        options: {
+          A: "ሀ) ማለቂያ የሌለው (Infinite)",
+          B: "ለ) 1",
+          C: "ሐ) 4",
+          D: "መ) 2"
+        },
+        correctAnswer: "A",
+        explainAm: "በክብ መሀል (ማእከል) የሚያልፍ ማንኛውም ዲያሜትር እንደ ምጥጥን መስመር ስለሚያገለግል ክበብ ማለቂያ የሌላቸው (Infinite) የምጥጥን መስመሮች አሉት።",
+        explainEn: "Any line passing through the center of a circle serves as a line of symmetry, meaning a circle has an infinite number of lines of symmetry."
+      }
+    ];
+
+    // App State
+    let studentInfo = { name: '', id: '' };
+    let currentQuestionIndex = 0;
+    let answers = {}; // Keeps track of user responses { questionId: selectedOption }
+    let hasStarted = false;
+
+    // Initialize application on DOM ready
+    window.addEventListener('DOMContentLoaded', () => {
+      buildNavigationGrid();
+      updateProgress();
+    });
+
+    // Handle Login and Quiz initiation
+    function startQuiz(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('student-name').value.trim();
+      const idInput = document.getElementById('student-id').value.trim();
+
+      if (!nameInput || !idInput) {
+        alert("እባክዎን ሁሉንም መስኮች በአግባቡ ይሙሉ! (Please fill all details)");
+        return;
+      }
+
+      studentInfo.name = nameInput;
+      studentInfo.id = idInput;
+
+      // Update Header badge info
+      document.getElementById('badge-name').textContent = studentInfo.name;
+      document.getElementById('badge-id').textContent = `ID: ${studentInfo.id}`;
+      document.getElementById('user-badge').classList.remove('hidden');
+
+      // Update Result page name info
+      document.getElementById('result-student-name').textContent = studentInfo.name;
+      document.getElementById('result-student-id').textContent = studentInfo.id;
+
+      // Hide login and open quiz
+      document.getElementById('login-section').classList.add('hidden');
+      document.getElementById('quiz-section').classList.remove('hidden');
+
+      hasStarted = true;
+      loadQuestion(0);
+    }
+
+    // Populate question indicators in side panel
+    function buildNavigationGrid() {
+      const grid = document.getElementById('question-nav-grid');
+      grid.innerHTML = '';
+
+      questions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.id = `nav-dot-${idx}`;
+        btn.textContent = idx + 1;
+        btn.onclick = () => { if (hasStarted) loadQuestion(idx); };
+        btn.className = "w-10 h-10 rounded-xl text-xs font-semibold flex items-center justify-center border border-slate-200 bg-white text-slate-700 hover:border-indigo-400 transition cursor-pointer";
+        grid.appendChild(btn);
+      });
+    }
+
+    // Load active question
+    function loadQuestion(index) {
+      currentQuestionIndex = index;
+      const q = questions[index];
+
+      // Update question text and counter
+      document.getElementById('current-q-num').textContent = index + 1;
+      document.getElementById('question-text').textContent = `${index + 1}. ${q.question}`;
+
+      // Update navigation indicators
+      questions.forEach((_, idx) => {
+        const dot = document.getElementById(`nav-dot-${idx}`);
+        if (dot) {
+          // Reset highlights but keep status markers
+          dot.classList.remove('ring-2', 'ring-indigo-600', 'ring-offset-1', 'font-bold');
+          if (idx === index) {
+            dot.classList.add('ring-2', 'ring-indigo-600', 'ring-offset-1', 'font-bold');
+          }
+        }
+      });
+
+      // Populate options
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+
+      const optionKeys = ['A', 'B', 'C', 'D'];
+      const userSelected = answers[q.id];
+
+      optionKeys.forEach(key => {
+        const optionText = q.options[key];
+        if (!optionText) return;
+
+        const btn = document.createElement('button');
+        btn.className = "w-full text-left p-4 rounded-xl border-2 transition duration-200 flex items-center justify-between text-sm md:text-base font-medium cursor-pointer relative ";
+        
+        // Option text inner
+        btn.innerHTML = `
+          <span class="flex items-center space-x-3">
+            <span class="w-7 h-7 flex-shrink-0 bg-slate-100 border text-slate-600 font-bold rounded-lg text-xs flex items-center justify-center option-key-badge">${key}</span>
+            <span>${optionText}</span>
+          </span>
+          <span class="feedback-indicator"></span>
+        `;
+
+        // If user already answered this question, show static feedback state
+        if (userSelected) {
+          btn.disabled = true;
+          btn.classList.add('cursor-not-allowed');
+
+          if (key === q.correctAnswer) {
+            // Highlight correct one in emerald green
+            btn.classList.add('border-emerald-500', 'bg-emerald-50/50', 'text-emerald-900');
+            btn.querySelector('.option-key-badge').classList.add('bg-emerald-600', 'text-white');
+            btn.querySelector('.feedback-indicator').innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>';
+          } else if (key === userSelected) {
+            // Highlight incorrect chosen options in red
+            btn.classList.add('border-red-500', 'bg-red-50/50', 'text-red-900');
+            btn.querySelector('.option-key-badge').classList.add('bg-red-600', 'text-white');
+            btn.querySelector('.feedback-indicator').innerHTML = '<i class="fa-solid fa-circle-xmark text-red-600 text-lg"></i>';
+          } else {
+            btn.classList.add('border-slate-200', 'opacity-60');
+          }
+        } else {
+          // Clean state clickable button
+          btn.classList.add('border-slate-200', 'hover:border-indigo-300', 'hover:bg-indigo-50/20');
+          btn.onclick = () => selectOption(key);
+        }
+
+        optionsContainer.appendChild(btn);
+      });
+
+      // Show or hide explanation panel depending on state
+      const explanationContainer = document.getElementById('explanation-container');
+      const statusBadge = document.getElementById('question-status-badge');
+
+      if (userSelected) {
+        explanationContainer.classList.remove('hidden');
+        statusBadge.classList.remove('hidden');
+
+        const isCorrect = userSelected === q.correctAnswer;
+        
+        // Configure explanation banners
+        if (isCorrect) {
+          explanationContainer.className = "mt-6 p-5 rounded-xl border border-emerald-200 bg-emerald-50/30 transition-all duration-300";
+          document.getElementById('feedback-icon-container').className = "p-2 rounded-full bg-emerald-500 text-white text-sm flex-shrink-0";
+          document.getElementById('feedback-icon-container').innerHTML = '<i class="fa-solid fa-check"></i>';
+          document.getElementById('feedback-headline').textContent = "ትክክለኛ መልስ ነው! (Correct Answer)";
+          document.getElementById('feedback-headline').className = "font-bold text-emerald-800 text-base";
+          
+          statusBadge.className = "px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full text-xs font-bold";
+          statusBadge.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> ትክክል';
+        } else {
+          explanationContainer.className = "mt-6 p-5 rounded-xl border border-red-200 bg-red-50/30 transition-all duration-300";
+          document.getElementById('feedback-icon-container').className = "p-2 rounded-full bg-red-500 text-white text-sm flex-shrink-0";
+          document.getElementById('feedback-icon-container').innerHTML = '<i class="fa-solid fa-xmark"></i>';
+          document.getElementById('feedback-headline').textContent = `የተሳሳተ መልስ! ትክክለኛው መልስ፡ (${q.correctAnswer}) ነው`;
+          document.getElementById('feedback-headline').className = "font-bold text-red-800 text-base";
+          
+          statusBadge.className = "px-3 py-1 bg-red-50 text-red-700 rounded-full text-xs font-bold";
+          statusBadge.innerHTML = '<i class="fa-solid fa-circle-xmark mr-1"></i> ስህተት';
+        }
+
+        document.getElementById('explanation-am').textContent = q.explainAm;
+        document.getElementById('explanation-en').textContent = q.explainEn;
+      } else {
+        explanationContainer.classList.add('hidden');
+        statusBadge.classList.add('hidden');
+      }
+
+      // Configure back / forward buttons disabled properties
+      document.getElementById('prev-btn').disabled = (index === 0);
+      
+      // If we are at the last question change text to 'Submit Quiz'
+      const nextBtn = document.getElementById('next-btn');
+      if (index === questions.length - 1) {
+        nextBtn.innerHTML = '<span>ውጤት አሳይ (View Results)</span> <i class="fa-solid fa-square-check"></i>';
+        nextBtn.onclick = () => triggerSubmitConfirmation();
+      } else {
+        nextBtn.innerHTML = '<span>ቀጣይ (Next)</span> <i class="fa-solid fa-chevron-right text-xs"></i>';
+        nextBtn.onclick = () => navigateQuestion(1);
+      }
+    }
+
+    // User selects an option
+    function selectOption(key) {
+      const q = questions[currentQuestionIndex];
+      answers[q.id] = key;
+
+      // Update Quick Nav Dots style in sidebar instantly
+      const isCorrect = key === q.correctAnswer;
+      const dot = document.getElementById(`nav-dot-${currentQuestionIndex}`);
+      if (dot) {
+        dot.classList.remove('bg-white', 'text-slate-700');
+        if (isCorrect) {
+          dot.classList.add('bg-emerald-500', 'text-white', 'border-emerald-500');
+        } else {
+          dot.classList.add('bg-red-500', 'text-white', 'border-red-500');
+        }
+      }
+
+      // Refresh layout to trigger feedback display
+      loadQuestion(currentQuestionIndex);
+      updateProgress();
+    }
+
+    // Navigating forward or backward
+    function navigateQuestion(direction) {
+      const targetIndex = currentQuestionIndex + direction;
+      if (targetIndex >= 0 && targetIndex < questions.length) {
+        loadQuestion(targetIndex);
+      }
+    }
+
+    // Skips current question without picking an answer
+    function skipQuestion() {
+      // Clear answer mark from nav if skipping
+      const dot = document.getElementById(`nav-dot-${currentQuestionIndex}`);
+      if (dot && !answers[questions[currentQuestionIndex].id]) {
+        dot.className = "w-10 h-10 rounded-xl text-xs font-semibold flex items-center justify-center border bg-slate-100 border-slate-300 text-slate-500 cursor-pointer";
+      }
+      navigateQuestion(1);
+    }
+
+    // Dynamic state tracker math
+    function updateProgress() {
+      const answeredCount = Object.keys(answers).length;
+      document.getElementById('answered-count').textContent = `${answeredCount} / 60`;
+      
+      const percent = Math.round((answeredCount / 60) * 100);
+      document.getElementById('progress-bar-fill').style.width = `${percent}%`;
+    }
+
+    // Trigger submit modal
+    function triggerSubmitConfirmation() {
+      const answeredCount = Object.keys(answers).length;
+      const unansweredCount = questions.length - answeredCount;
+
+      const warningBox = document.getElementById('modal-unanswered-warning');
+      const countLabel = document.getElementById('modal-unanswered-count');
+
+      if (unansweredCount > 0) {
+        warningBox.classList.remove('hidden');
+        countLabel.textContent = unansweredCount;
+      } else {
+        warningBox.classList.add('hidden');
+      }
+
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+    }
+
+    // Process and evaluate results
+    function submitQuizFinal() {
+      closeModal();
+      
+      let correctAnswers = 0;
+      let wrongAnswers = 0;
+      let skippedAnswers = 0;
+
+      questions.forEach(q => {
+        const choice = answers[q.id];
+        if (!choice) {
+          skippedAnswers++;
+        } else if (choice === q.correctAnswer) {
+          correctAnswers++;
+        } else {
+          wrongAnswers++;
+        }
+      });
+
+      const scorePercent = Math.round((correctAnswers / questions.length) * 100);
+
+      // Populate dashboard widgets
+      document.getElementById('result-score-percent').textContent = `${scorePercent}%`;
+      document.getElementById('result-score-ratio').textContent = `${correctAnswers} ከ ${questions.length}`;
+
+      // Set animated circular chart
+      const circleOffset = 389.5 - (389.5 * scorePercent) / 100;
+      document.getElementById('score-circle-bar').style.strokeDashoffset = circleOffset;
+
+      // Verdict indicator badge style
+      const verdictBadge = document.getElementById('result-verdict');
+      if (scorePercent >= 75) {
+        verdictBadge.textContent = "በጣም ጎበዝ! (Excellent)";
+        verdictBadge.className = "mt-4 font-bold text-sm px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200";
+      } else if (scorePercent >= 50) {
+        verdictBadge.textContent = "አልፈዋል! (Passed)";
+        verdictBadge.className = "mt-4 font-bold text-sm px-4 py-1.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200";
+      } else {
+        verdictBadge.textContent = "ደካማ! (Need Study)";
+        verdictBadge.className = "mt-4 font-bold text-sm px-4 py-1.5 rounded-full bg-red-100 text-red-800 border border-red-200";
+      }
+
+      // Populate mini metrics
+      document.getElementById('stat-correct').textContent = correctAnswers;
+      document.getElementById('stat-wrong').textContent = wrongAnswers;
+      document.getElementById('stat-skipped').textContent = skippedAnswers;
+      document.getElementById('stat-total-score').textContent = `${scorePercent}%`;
+
+      // Generate visual list breakdown
+      buildDetailedReview(correctAnswers);
+
+      // Transition views
+      document.getElementById('quiz-section').classList.add('hidden');
+      document.getElementById('results-section').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Build the visual scrollable question analysis breakdown list
+    function buildDetailedReview() {
+      const container = document.getElementById('results-breakdown-list');
+      container.innerHTML = '';
+
+      questions.forEach((q, idx) => {
+        const userSelection = answers[q.id];
+        const isCorrect = userSelection === q.correctAnswer;
+        
+        const card = document.createElement('div');
+        card.className = "p-4 rounded-xl border flex flex-col space-y-3 transition text-sm bg-slate-50";
+
+        let statusHeader = '';
+        if (isCorrect) {
+          card.classList.add('border-emerald-100', 'bg-emerald-50/20');
+          statusHeader = `
+            <span class="text-xs font-bold text-emerald-700 flex items-center">
+              <i class="fa-solid fa-circle-check mr-1 text-emerald-600"></i> ትክክል
+            </span>
+          `;
+        } else if (!userSelection) {
+          card.classList.add('border-slate-200', 'bg-slate-100/40');
+          statusHeader = `
+            <span class="text-xs font-bold text-slate-500 flex items-center">
+              <i class="fa-solid fa-forward mr-1 text-slate-400"></i> ያለፈ (Skipped)
+            </span>
+          `;
+        } else {
+          card.classList.add('border-red-100', 'bg-red-50/20');
+          statusHeader = `
+            <span class="text-xs font-bold text-red-700 flex items-center">
+              <i class="fa-solid fa-circle-xmark mr-1 text-red-600"></i> የተሳሳተ
+            </span>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+            <span class="font-bold text-xs text-indigo-900">ጥያቄ ${idx + 1}</span>
+            ${statusHeader}
+          </div>
+          <p class="font-semibold text-slate-800 leading-relaxed text-xs md:text-sm">${q.question}</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs pt-1">
+            <div class="space-y-1 bg-white p-2 rounded border">
+              <span class="text-[9px] font-bold text-slate-400 block uppercase">የተማሪው ምላሽ</span>
+              <span class="font-bold ${isCorrect ? 'text-emerald-600' : 'text-red-500'}">
+                ${userSelection ? `${userSelection}) ${q.options[userSelection]}` : 'ምንም አልተመለሰም'}
+              </span>
+            </div>
+            <div class="space-y-1 bg-white p-2 rounded border">
+              <span class="text-[9px] font-bold text-slate-400 block uppercase">ትክክለኛው መልስ</span>
+              <span class="font-bold text-emerald-600">${q.correctAnswer}) ${q.options[q.correctAnswer]}</span>
+            </div>
+          </div>
+          <div class="bg-white/80 p-3 rounded-lg border border-slate-100 text-xs">
+            <p class="font-semibold text-slate-700 mb-1">ማብራሪያ (Explanation):</p>
+            <p class="text-slate-600 italic leading-relaxed">${q.explainAm}</p>
+            <p class="text-slate-500 mt-2 italic leading-relaxed">${q.explainEn}</p>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Score submission via client email system
+    function sendScoreEmail() {
+      let scoreCorrect = 0;
+      questions.forEach(q => {
+        if (answers[q.id] === q.correctAnswer) scoreCorrect++;
+      });
+      const percent = Math.round((scoreCorrect / 60) * 100);
+
+      const targetEmail = "mesayferedegn2@gmail.com";
+      const subject = `ፈተና ውጤት: ${studentInfo.name} (ID: ${studentInfo.id}) - ሒሳብ 5ኛ ክፍል`;
+      
+      // Detailed diagnostics for email content
+      let emailBody = `የተማሪው ስም (Student Name): ${studentInfo.name}\n`;
+      emailBody += `የመታወቂያ ቁጥር (ID Number): ${studentInfo.id}\n`;
+      emailBody += `ማጠቃለያ ውጤት (Overall Score): ${percent}% (${scoreCorrect} ከ 60)\n`;
+      emailBody += `--------------------------------------------------\n\n`;
+      emailBody += `የጥያቄዎች ዝርዝር ምላሾች:\n`;
+      
+      questions.forEach((q, idx) => {
+        const selection = answers[q.id];
+        const status = selection === q.correctAnswer ? "ትክክል (Correct)" : (selection ? "ስህተት (Incorrect)" : "ያለፈ (Skipped)");
+        emailBody += `${idx + 1}. ምላሽ: ${selection || "ያለፈ"} [${status}] | ትክክለኛው መልስ: ${q.correctAnswer}\n`;
+      });
+
+      emailBody += `\n--------------------------------------------------\n`;
+      emailBody += `ይህ መልእክት በሒሳብ 5ኛ ክፍል ምዕራፍ 8 መገምገሚያ መተግበሪያ የተላከ ነው።`;
+
+      // Use standard mailto protocol
+      const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+      window.location.href = mailtoUrl;
+    }
+
+    // Download Local Report Card Utility
+    function downloadReportCard() {
+      let scoreCorrect = 0;
+      questions.forEach(q => {
+        if (answers[q.id] === q.correctAnswer) scoreCorrect++;
+      });
+      const percent = Math.round((scoreCorrect / 60) * 100);
+
+      let report = `==================================================\n`;
+      report += `      ሒሳብ 5ኛ ክፍል - ምዕራፍ 8 ማጠቃለያ ፈተና የውጤት መግለጫ\n`;
+      report += `==================================================\n\n`;
+      report += `የተማሪው ስም: ${studentInfo.name}\n`;
+      report += `መታወቂያ ቁጥር: ${studentInfo.id}\n`;
+      report += `ውጤት: ${percent}% (${scoreCorrect} ከ 60)\n`;
+      report += `ቀን (Date): ${new Date().toLocaleDateString()}\n`;
+      report += `==================================================\n\n`;
+      report += `የጥያቄዎች እና ምላሾች ዝርዝር ዝርዝር:\n\n`;
+
+      questions.forEach((q, idx) => {
+        const selection = answers[q.id];
+        const isCorrect = selection === q.correctAnswer;
+        const status = isCorrect ? "ትክክል (Correct)" : (selection ? "ስህተት (Incorrect)" : "ያለፈ (Skipped)");
+        report += `${idx + 1}. ${q.question}\n`;
+        report += `   የመረጡት መልስ: ${selection ? `${selection}) ${q.options[selection]}` : 'ያለፈ (Skipped)'}\n`;
+        report += `   ትክክለኛው መልስ: ${q.correctAnswer}) ${q.options[q.correctAnswer]}\n`;
+        report += `   ሁኔታ: ${status}\n`;
+        report += `   ማብራሪያ: ${q.explainAm}\n\n`;
+      });
+
+      // Create downloadable text element
+      const blob = new Blob([report], { type: 'text/plain;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `Math_Grade5_Quiz_Report_${studentInfo.name.replace(/\s+/g, '_')}.txt`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+</body>
+</html>
